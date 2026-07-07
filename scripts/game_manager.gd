@@ -1,8 +1,8 @@
 extends Node
 
 @onready var title_screen: Control = $TitleScreen
-@onready var comands: Control = $Comands
-@onready var selecionar_personagem: Control = $selecionarPersonagem
+@onready var commands: Control = $Commands
+@onready var character_select: Control = $character_select
 # ← ADICIONADO
 @onready var continuar: Button = $TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/Continuar
 var _slot_ui: CanvasLayer
@@ -21,8 +21,8 @@ func _ready() -> void:
 func _on_start_button_pressed() -> void:
 	SaveManager.new_game()  # ← ADICIONADO: inicia save limpo
 	title_screen.visible = false
-	comands.visible = false
-	selecionar_personagem.visible = true
+	commands.visible = false
+	character_select.visible = true
 
 # ← ADICIONADO
 
@@ -31,12 +31,12 @@ func _on_continuar_pressed() -> void:
 
 func _on_credits_button_pressed() -> void:
 	title_screen.visible = false
-	selecionar_personagem.visible = false
-	comands.visible = true
+	character_select.visible = false
+	commands.visible = true
 
 func _on_voltar_ao_menu_pressed() -> void:
 	title_screen.visible = true
-	comands.visible = false
+	commands.visible = false
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()

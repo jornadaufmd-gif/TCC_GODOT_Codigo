@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://celbsttu5pysf" path="res://entities/camera.tscn" id="9_kir3k"]
 [ext_resource type="Texture2D" uid="uid://dayp21mg4svt" path="res://sprites/Seasonal Tilesets/5 - Misc. universal tiles/distant-water.png" id="11_805sk"]
 [ext_resource type="PackedScene" uid="uid://souqkefb7bi6" path="res://entities/moving_platfomr.tscn" id="12_l5fdg"]
-[ext_resource type="PackedScene" uid="uid://bjw6yjkggupsb" path="res://entities/resetar_jogo.tscn" id="13_sahxp"]
+[ext_resource type="PackedScene" uid="uid://bjw6yjkggupsb" path="res://entities/reset_game.tscn" id="13_sahxp"]
 [ext_resource type="PackedScene" uid="uid://vdmnh7nc3hgy" path="res://entities/skeleton.tscn" id="14_bf8pg"]
 [ext_resource type="PackedScene" uid="uid://b7ncjwkqd6hp4" path="res://entities/pedro.tscn" id="15_l5fdg"]
 [ext_resource type="Script" uid="uid://bul8fgxdues1x" path="res://scripts/hudManager.gd" id="16_sahxp"]

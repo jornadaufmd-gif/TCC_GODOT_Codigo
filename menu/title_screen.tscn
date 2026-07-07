@@ -210,7 +210,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme = ExtResource("3_o0rbc")
-text = "START"
+text = "INICIAR"
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2106717113]
 layout_mode = 2
@@ -240,7 +240,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_o0rbc")
 layout_mode = 2
 size_flags_horizontal = 0
 theme = ExtResource("3_o0rbc")
-text = "QUIT GAME
+text = "DISISTIR
 "
 
 [node name="Personagem" type="TextureRect" parent="." unique_id=1626998150]

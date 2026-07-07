@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://csmxhqngnw3uo" path="res://entities/samuelfo.tscn" id="19_2pf6h"]
 [ext_resource type="Script" uid="uid://bvgu6otassqxo" path="res://scene/cutscene/samuel/cutscene_triggerSamuel.gd" id="21_hf4vg"]
 [ext_resource type="Texture2D" uid="uid://n021lf5lmppi" path="res://sprites/1 - Penguin/Idle (16 x 16).png" id="22_nk7gg"]
-[ext_resource type="Script" uid="uid://d1ftap6l1v22l" path="res://scene/PedroMapas/cutscene_manager.gd" id="23_43pef"]
+[ext_resource type="Script" uid="uid://d1ftap6l1v22l" path="res://scene/cutscene/samuel/cutscene_manager.gd" id="23_43pef"]
 [ext_resource type="PackedScene" uid="uid://74jjyfm7n1dc" path="res://enemie/lula2.tscn" id="24_3dmny"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ca3kk"]

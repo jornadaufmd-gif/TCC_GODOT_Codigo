@@ -21,7 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://tmk00uto2eo6" path="res://sprites/items/Common Pick-ups/03_Coin-Sprites.png" id="20_pril8"]
 [ext_resource type="FontFile" uid="uid://di83nmna3cken" path="res://sprites/Font/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/fonts/connection/Connection.otf" id="21_0px2m"]
 [ext_resource type="Texture2D" uid="uid://drvsqc0exn8dn" path="res://sprites/items/Mini UI/resized-24x12.png" id="22_ck1e4"]
-[ext_resource type="PackedScene" uid="uid://bjw6yjkggupsb" path="res://entities/resetar_jogo.tscn" id="22_elp0k"]
+[ext_resource type="PackedScene" uid="uid://bjw6yjkggupsb" path="res://entities/reset_game.tscn" id="22_elp0k"]
 [ext_resource type="PackedScene" uid="uid://dht7c4qda7vje" path="res://scene/coin.tscn" id="23_8k683"]
 [ext_resource type="PackedScene" uid="uid://btnsofbxswlju" path="res://checkpoints/checkPoint.tscn" id="24_0i7e4"]
 

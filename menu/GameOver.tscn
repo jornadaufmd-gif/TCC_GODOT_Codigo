@@ -386,7 +386,7 @@ theme_override_fonts/font = ExtResource("4_5pvv4")
 theme_override_styles/normal = SubResource("StyleBoxTexture_iboer")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_vgxsp")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ixk3c")
-text = "RESTART"
+text = "REINICIAR"
 icon_alignment = 1
 expand_icon = true
 
@@ -413,7 +413,7 @@ theme_override_fonts/font = ExtResource("4_5pvv4")
 theme_override_styles/normal = SubResource("StyleBoxTexture_aex6l")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_31si4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5pvv4")
-text = "QUIT GAME"
+text = "DISISTIR"
 
 [node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer" unique_id=1599589836]
 visible = false
@@ -441,7 +441,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme = ExtResource("2_mjisx")
-text = "QUIT GAME
+text = "DISITIR
 "
 
 [node name="Personagem" type="TextureRect" parent="." unique_id=1626998150]
