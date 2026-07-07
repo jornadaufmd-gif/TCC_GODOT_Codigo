@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://74jjyfm7n1dc"]
+
+[ext_resource type="Texture2D" uid="uid://c7bh1e44m8ltp" path="res://Sprite Pack 2/3 - Octi/Hurt (16 x 16).png" id="1_i22j0"]
+[ext_resource type="Script" uid="uid://b81t4cklcfv13" path="res://enemie/lula_2.gd" id="1_rdlyb"]
+[ext_resource type="Texture2D" uid="uid://cwpmmco18ctys" path="res://sprites/Ufmd - personagens/flavio/Run (16 x 16) (1).png" id="3_rdlyb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edc17"]
+atlas = ExtResource("1_i22j0")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_win7c"]
+atlas = ExtResource("3_rdlyb")
+region = Rect2(0, 0, 17, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3xlh"]
+atlas = ExtResource("3_rdlyb")
+region = Rect2(17, 0, 17, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6o2ps"]
+atlas = ExtResource("3_rdlyb")
+region = Rect2(0, 16, 17, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj76e"]
+atlas = ExtResource("3_rdlyb")
+region = Rect2(17, 16, 17, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gq5ug"]
+atlas = ExtResource("3_rdlyb")
+region = Rect2(0, 32, 17, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lycry"]
+atlas = ExtResource("3_rdlyb")
+region = Rect2(17, 32, 17, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6o2ps"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edc17")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_win7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3xlh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6o2ps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wj76e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gq5ug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lycry")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wj76e"]
+radius = 6.0
+
+[node name="Lula2" type="CharacterBody2D" unique_id=618788945]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_rdlyb")
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=569917246]
+sprite_frames = SubResource("SpriteFrames_6o2ps")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1283846421]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_wj76e")
+
+[node name="WallDetector" type="RayCast2D" parent="." unique_id=1916243237]
+position = Vector2(1, 5)
+target_position = Vector2(9, 0)
+collision_mask = 5
+
+[node name="GroundDetector" type="RayCast2D" parent="." unique_id=962428151]
+position = Vector2(5, 0)
+target_position = Vector2(0, 9)

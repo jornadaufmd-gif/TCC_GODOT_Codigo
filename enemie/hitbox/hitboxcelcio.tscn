@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://1yf4m1yon5yh"]
+
+[ext_resource type="Script" uid="uid://e1ee525b4adc" path="res://enemie/hitbox/hitboxCélcio.gd" id="1_h78ii"]
+
+[node name="hitbox" type="Area2D" unique_id=284119076]
+collision_layer = 65536
+collision_mask = 81920
+script = ExtResource("1_h78ii")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

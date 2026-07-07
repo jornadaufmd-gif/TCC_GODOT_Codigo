@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cgnrsey1rjo6"]
+
+[ext_resource type="Texture2D" uid="uid://b8k14v33c736b" path="res://Sprite Pack 2/7 - Rocket Cherry/Hopping (16 x 32).png" id="1_3cerm"]
+[ext_resource type="Script" uid="uid://cgvbsmjr5rh16" path="res://enemie/clécioEnemies/cherry.gd" id="1_csl7n"]
+[ext_resource type="Texture2D" uid="uid://c0mwcu8islyfl" path="res://Sprite Pack 2/7 - Rocket Cherry/Hurt (16 x 32).png" id="2_5k6ro"]
+[ext_resource type="PackedScene" uid="uid://1yf4m1yon5yh" path="res://enemie/hitbox/hitboxcelcio.tscn" id="4_rwv05"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwv05"]
+atlas = ExtResource("1_3cerm")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppwee"]
+atlas = ExtResource("1_3cerm")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4n2vu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwv05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppwee")
+}],
+"loop": true,
+"name": &"hopping",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5k6ro")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_csl7n"]
+radius = 3.0
+height = 12.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppwee"]
+size = Vector2(14, 5)
+
+[node name="Cherry" type="CharacterBody2D" unique_id=1390756531 groups=["enemiesCelcio"]]
+collision_layer = 32768
+collision_mask = 16385
+script = ExtResource("1_csl7n")
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=1161149854]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_4n2vu")
+animation = &"hurt"
+autoplay = "hopping"
+
+[node name="collison" type="CollisionShape2D" parent="." unique_id=579581491]
+position = Vector2(0, -3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_csl7n")
+
+[node name="hitbox" parent="." unique_id=284119076 instance=ExtResource("4_rwv05")]
+
+[node name="collision" type="CollisionShape2D" parent="hitbox" unique_id=1494236814]
+position = Vector2(0, -9.5)
+shape = SubResource("RectangleShape2D_ppwee")
+debug_color = Color(0.8294095, 0, 0.28624645, 0.41960785)
+
+[node name="wall_detector" type="RayCast2D" parent="." unique_id=1163928149]
+position = Vector2(0, -6)
+target_position = Vector2(8, 0)
+collision_mask = 32769

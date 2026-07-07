@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dyyq8eeo6qy0x"]
+
+[ext_resource type="Script" uid="uid://d3alldqhr6ffm" path="res://scripts/orquestrador.gd" id="1_657bt"]
+[ext_resource type="PackedScene" uid="uid://b0bt3xi8n5p2n" path="res://menu/comands.tscn" id="2_657bt"]
+[ext_resource type="PackedScene" uid="uid://bsqhdsaxclihj" path="res://menu/selecionarPersonagem.tscn" id="5_v3w0s"]
+[ext_resource type="PackedScene" uid="uid://dnrh7bhl3jrld" path="res://menu/title_screen.tscn" id="6_mwegm"]
+
+[node name="Orquestrador" type="Node" unique_id=291365138]
+script = ExtResource("1_657bt")
+
+[node name="Comands" parent="." unique_id=103024354 instance=ExtResource("2_657bt")]
+visible = false
+
+[node name="animações" parent="Comands/TUDO" parent_id_path=PackedInt32Array(103024354, 1913064963) index="9" unique_id=57922943]
+position = Vector2(241, 1)
+
+[node name="selecionarPersonagem" parent="." unique_id=1501825126 instance=ExtResource("5_v3w0s")]
+visible = false
+
+[node name="TitleScreen" parent="." unique_id=38867784 instance=ExtResource("6_mwegm")]
+
+[connection signal="pressed" from="Comands/VoltarAoMenu" to="." method="_on_voltar_ao_menu_pressed"]
+[connection signal="pressed" from="selecionarPersonagem/flavio2" to="." method="_on_flavio_2_pressed"]
+[connection signal="pressed" from="selecionarPersonagem/pedro" to="." method="_on_pedro_pressed"]
+[connection signal="pressed" from="selecionarPersonagem/heitor" to="." method="_on_heitor_pressed"]
+[connection signal="pressed" from="selecionarPersonagem/samuel" to="." method="_on_samuel_pressed"]
+[connection signal="pressed" from="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/start_button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/credits_button" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/Continuar" to="." method="_on_continuar_pressed"]
+[connection signal="pressed" from="TitleScreen/MarginContainer/HBoxContainer/VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]
+
+[editable path="Comands"]
+[editable path="selecionarPersonagem"]
+[editable path="TitleScreen"]

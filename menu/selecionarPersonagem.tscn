@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://bsqhdsaxclihj"]
+
+[ext_resource type="Texture2D" uid="uid://df3un6kablfup" path="res://scene/WhatsApp Image 2026-02-23 at 4.22.38 PM.jpeg" id="1_roy4m"]
+[ext_resource type="Theme" uid="uid://y1llmm8qlaqp" path="res://themes/ButtonThemeOfficial.tres" id="2_5dnd2"]
+[ext_resource type="Texture2D" uid="uid://cav5jyn11jhlh" path="res://sprites/Ufmd - personagens/flavio/pose.png" id="3_7svbe"]
+[ext_resource type="Texture2D" uid="uid://cm1v88obt6rey" path="res://sprites/Ufmd - personagens/flavio/INTRO.png" id="3_npasn"]
+[ext_resource type="Texture2D" uid="uid://d0my5cxikvrnt" path="res://sprites/Ufmd - personagens/flavio/morreu.png" id="4_7svbe"]
+[ext_resource type="Texture2D" uid="uid://crl7hnfx26ohs" path="res://sprites/Ufmd - personagens/pedro/morreu.png" id="5_4e2f3"]
+[ext_resource type="Texture2D" uid="uid://dbmq2wyx5fq1k" path="res://sprites/Ufmd - personagens/pedro/pose.png" id="5_7svbe"]
+[ext_resource type="Texture2D" uid="uid://3ev8hj3buixx" path="res://sprites/Ufmd - personagens/pedro/INTRO.png" id="6_m60dc"]
+[ext_resource type="Texture2D" uid="uid://b7siuywji5x0s" path="res://sprites/Ufmd - personagens/heitor/heitor1/INTRO.png" id="7_xiv6h"]
+[ext_resource type="Texture2D" uid="uid://bhkcyebgp8emw" path="res://sprites/Ufmd - personagens/samuel/INTRO.png" id="9_t6bgc"]
+[ext_resource type="Texture2D" uid="uid://cvp0yftvst15u" path="res://sprites/Ufmd - personagens/heitor/heitor2/morreu.png" id="10_npasn"]
+[ext_resource type="Texture2D" uid="uid://qmha3yb7lp3b" path="res://sprites/Ufmd - personagens/samuel/morrendo.png" id="10_xiv6h"]
+[ext_resource type="Texture2D" uid="uid://derlfi74lcg6t" path="res://sprites/Ufmd - personagens/samuel/pose.png" id="11_cct73"]
+[ext_resource type="Texture2D" uid="uid://dac5swuh4qpw1" path="res://sprites/Ufmd - personagens/heitor/heitor2/pose.png" id="11_npasn"]
+
+[sub_resource type="Gradient" id="Gradient_15pkb"]
+offsets = PackedFloat32Array(0, 0.9949495)
+colors = PackedColorArray(0.19797984, 0, 0.03912624, 1, 0.7921569, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2ay4l"]
+gradient = SubResource("Gradient_15pkb")
+fill = 1
+fill_from = Vector2(0.491453, 0.525641)
+repeat = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l7q2j"]
+texture = SubResource("GradientTexture2D_2ay4l")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_itmyh"]
+load_path = "res://.godot/imported/dedo.png-ad5f63337fec67ef89373fbca716a125.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v2krb"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("3_npasn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lbljw"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("4_7svbe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7svbe"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("3_7svbe")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4e2f3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b7jy0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4e2f3"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("6_m60dc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b7jy0"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("5_4e2f3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t6bgc"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("5_7svbe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xiv6h"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("7_xiv6h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cct73"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("10_npasn")
+region_rect = Rect2(7.518693, 13.556805, 20.213585, 19.232677)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_npasn"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("11_npasn")
+region_rect = Rect2(18.020317, 19.034481, 17.195435, 16.981335)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m60dc"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("9_t6bgc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ybejl"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("10_xiv6h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2ud0w"]
+content_margin_left = 50.0
+content_margin_right = 50.0
+texture = ExtResource("11_cct73")
+
+[node name="Control" type="Control" unique_id=2120741534]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="." unique_id=529316452]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_l7q2j")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1512674229]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_roy4m")
+expand_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1998725869]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_itmyh")
+stretch_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=2047869959]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.09
+anchor_top = 0.10576923
+anchor_right = 0.9025
+anchor_bottom = 0.1826923
+offset_bottom = 23.0
+grow_horizontal = 2
+theme = ExtResource("2_5dnd2")
+theme_override_font_sizes/font_size = 28
+text = "Selecione um Personagem"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="flavio2" type="Button" parent="." unique_id=2136117296]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.058749966
+anchor_top = 0.3846154
+anchor_right = 0.30874997
+anchor_bottom = 0.78846157
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_5dnd2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_v2krb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lbljw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7svbe")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4e2f3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b7jy0")
+icon_alignment = 1
+expand_icon = true
+metadata/_edit_use_anchors_ = true
+
+[node name="pedro" type="Button" parent="." unique_id=2065754181]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.26999992
+anchor_top = 0.3846154
+anchor_right = 0.5199999
+anchor_bottom = 0.78846157
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_5dnd2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_4e2f3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_b7jy0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_t6bgc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4e2f3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b7jy0")
+icon_alignment = 1
+expand_icon = true
+metadata/_edit_use_anchors_ = true
+
+[node name="heitor" type="Button" parent="." unique_id=1142674989]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48
+anchor_top = 0.3846154
+anchor_right = 0.73
+anchor_bottom = 0.78846157
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_5dnd2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_xiv6h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cct73")
+theme_override_styles/hover = SubResource("StyleBoxTexture_npasn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4e2f3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b7jy0")
+icon_alignment = 1
+expand_icon = true
+metadata/_edit_use_anchors_ = true
+
+[node name="samuel" type="Button" parent="." unique_id=148091799]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6875
+anchor_top = 0.3846154
+anchor_right = 0.9375
+anchor_bottom = 0.78846157
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_5dnd2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_m60dc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ybejl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2ud0w")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4e2f3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b7jy0")
+icon_alignment = 1
+expand_icon = true
+metadata/_edit_use_anchors_ = true

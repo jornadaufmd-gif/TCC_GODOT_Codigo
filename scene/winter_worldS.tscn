@@ -1,0 +1,318 @@
+[gd_scene format=4 uid="uid://w1ht704ir3t2"]
+
+[ext_resource type="Texture2D" uid="uid://ctteeakv55cc2" path="res://sprites/Seasonal Tilesets/4 - Winter World/Background parts/3 - Big_mountain_BG.png" id="1_gplev"]
+[ext_resource type="Texture2D" uid="uid://cubsl1ob6skv8" path="res://sprites/Seasonal Tilesets/4 - Winter World/Background parts/2 - Smaller_mountains.png" id="2_8x6dt"]
+[ext_resource type="Texture2D" uid="uid://dawbby0xcod8b" path="res://sprites/Seasonal Tilesets/4 - Winter World/Background parts/1 - Snowy_foreground_area.png" id="3_pp4va"]
+[ext_resource type="TileSet" uid="uid://csdlksu6jxt54" path="res://tiles/decoration.tres" id="4_ynkyk"]
+[ext_resource type="TileSet" uid="uid://sjvxaajw3n5w" path="res://tiles/terrain.tres" id="5_fgibj"]
+[ext_resource type="TileSet" uid="uid://nbd7p6qheue0" path="res://tiles/lava.tres" id="6_lcg3f"]
+[ext_resource type="PackedScene" uid="uid://celbsttu5pysf" path="res://entities/camera.tscn" id="7_h4mm4"]
+[ext_resource type="PackedScene" uid="uid://souqkefb7bi6" path="res://entities/moving_platfomr.tscn" id="8_im56n"]
+[ext_resource type="PackedScene" uid="uid://cchwk2sctdchp" path="res://entities/brokenblock.tscn" id="9_f51i3"]
+[ext_resource type="PackedScene" uid="uid://vdmnh7nc3hgy" path="res://entities/skeleton.tscn" id="10_kbo12"]
+[ext_resource type="PackedScene" uid="uid://cvpjjj7dxxgg4" path="res://entities/level_end.tscn" id="11_4mgo4"]
+[ext_resource type="PackedScene" uid="uid://csmxhqngnw3uo" path="res://entities/samuelfo.tscn" id="12_gplev"]
+[ext_resource type="Script" uid="uid://bul8fgxdues1x" path="res://scripts/hudManager.gd" id="13_im56n"]
+[ext_resource type="Texture2D" uid="uid://8245dq325f4q" path="res://sprites/items/Common Pick-ups/00_Coin-Sprites.png" id="14_f51i3"]
+[ext_resource type="Texture2D" uid="uid://dvj1ax8gshn3w" path="res://sprites/items/Common Pick-ups/01_Coin-Sprites.png" id="15_kbo12"]
+[ext_resource type="Texture2D" uid="uid://b0diinr2416ok" path="res://sprites/items/Common Pick-ups/02_Coin-Sprites.png" id="16_4mgo4"]
+[ext_resource type="Texture2D" uid="uid://tmk00uto2eo6" path="res://sprites/items/Common Pick-ups/03_Coin-Sprites.png" id="17_s5rnk"]
+[ext_resource type="FontFile" uid="uid://di83nmna3cken" path="res://sprites/Font/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/fonts/connection/Connection.otf" id="18_2qw3r"]
+[ext_resource type="Texture2D" uid="uid://drvsqc0exn8dn" path="res://sprites/items/Mini UI/resized-24x12.png" id="19_8l7ir"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_5xtfg"]
+frames = 4
+speed_scale = 5.0
+frame_0/texture = ExtResource("14_f51i3")
+frame_0/duration = 5.0
+frame_1/texture = ExtResource("15_kbo12")
+frame_1/duration = 5.0
+frame_2/texture = ExtResource("16_4mgo4")
+frame_2/duration = 5.0
+frame_3/texture = ExtResource("17_s5rnk")
+frame_3/duration = 5.0
+
+[node name="winter world" type="Node2D" unique_id=2019249324]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1277638860]
+
+[node name="big_mountain" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1703174855]
+motion_scale = Vector2(0, 0)
+motion_mirroring = Vector2(288, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/big_mountain" unique_id=1559315276]
+texture_repeat = 2
+texture = ExtResource("1_gplev")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="smaller_mountain" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1027822145]
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(288, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/smaller_mountain" unique_id=1559571899]
+texture_repeat = 2
+texture = ExtResource("2_8x6dt")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="ground" type="ParallaxLayer" parent="ParallaxBackground" unique_id=260159619]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(288, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ground" unique_id=1613581189]
+texture_repeat = 2
+texture = ExtResource("3_pp4va")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="ground2" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1996264420]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(576, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ground2" unique_id=1496710524]
+texture_repeat = 2
+texture = ExtResource("3_pp4va")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 208)
+
+[node name="tiles" type="Node" parent="." unique_id=1812755792]
+
+[node name="decoration" type="TileMapLayer" parent="tiles" unique_id=1590504626]
+tile_map_data = PackedByteArray("AAADAAkABQABAAEAAAAEAAkABQABAAEAAAAFAAkABQAFAAEAAAAGAAkABQABAAEAAAAHAAkABQABAAEAAAABAAoABQABAAUAAAADAAoABQADAAUAAAAEAAoABQAEAAUAAAAFAAoABQADAAUAAAAGAAoABQADAAUAAAAHAAoABQAEAAUAAABBAAcAAAADAAUAAAA=")
+tile_set = ExtResource("4_ynkyk")
+
+[node name="terrain" type="TileMapLayer" parent="tiles" unique_id=1145884529]
+tile_map_data = PackedByteArray("AAD//wsABQABAAMAAAAAAAsABQACAAMAAAABAAsABQACAAMAAAACAAsABQACAAMAAAADAAsABQACAAMAAAAEAAsABQACAAMAAAAFAAsABQACAAMAAAAGAAsABQACAAMAAAAHAAsABQACAAMAAAAIAAsABQAHAAMAAAD//wwABQABAAQAAAAAAAwABQAEAAYAAAABAAwABQAEAAYAAAACAAwABQAEAAYAAAADAAwABQAEAAYAAAAEAAwABQAEAAYAAAAFAAwABQAEAAYAAAAGAAwABQAEAAYAAAAHAAwABQAEAAYAAAAIAAwABQAHAAQAAAA+AAoABQABAAMAAAA+AAsABQABAAQAAAA/AAoABQACAAMAAAA/AAsABQACAAQAAABAAAgABQADAAEAAABAAAkABQADAAIAAABAAAoABQADAAMAAABAAAsABQADAAQAAABAAAwABQADAAUAAABAAA0ABQADAAYAAABBAAgABQAEAAEAAABBAAkABQAEAAIAAABBAAoABQAEAAMAAABBAAsABQAEAAQAAABBAAwABQAEAAUAAABBAA0ABQAEAAYAAABCAAgABQAFAAEAAABCAAkABQAFAAIAAABCAAoABQAFAAMAAABCAAsABQAFAAQAAABCAAwABQAFAAUAAABCAA0ABQAFAAYAAABDAAoABQAGAAMAAABDAAsABQAGAAQAAABEAAoABQAHAAMAAABEAAsABQAHAAQAAAA=")
+tile_set = ExtResource("5_fgibj")
+
+[node name="lava" type="TileMapLayer" parent="tiles" unique_id=1916481691 groups=["LethalArea"]]
+position = Vector2(0, -15)
+tile_map_data = PackedByteArray("AAAHABIAAAAAAAAAAAAIABIAAAAAAAAAAAAJABIAAAAAAAAAAAAKABIAAAAAAAAAAAALABIAAAAAAAAAAAAMABIAAAAAAAAAAAANABIAAAAAAAAAAAAOABIAAAAAAAAAAAAPABIAAAAAAAAAAAAQABIAAAAAAAAAAAARABIAAAAAAAAAAAASABIAAAAAAAAAAAATABIAAAAAAAAAAAAUABIAAAAAAAAAAAAVABIAAAAAAAAAAAAWABIAAAAAAAAAAAAXABIAAAAAAAAAAAAYABIAAAAAAAAAAAAZABIAAAAAAAAAAAAaABIAAAAAAAAAAAAbABIAAAAAAAAAAAAcABIAAAAAAAAAAAAdABIAAAAAAAAAAAAeABIAAAAAAAAAAAAfABIAAAAAAAAAAAAgABIAAAAAAAAAAAAhABIAAAAAAAAAAAAiABIAAAAAAAAAAAAjABIAAAAAAAAAAAAkABIAAAAAAAAAAAAlABIAAAAAAAAAAAAmABIAAAAAAAAAAAAnABIAAAAAAAAAAAAoABIAAAAAAAAAAAApABIAAAAAAAAAAAAqABIAAAAAAAAAAAArABIAAAAAAAAAAAAsABIAAAAAAAAAAAAtABIAAAAAAAAAAAAuABIAAAAAAAAAAAAvABIAAAAAAAAAAAAwABIAAAAAAAAAAAAxABIAAAAAAAAAAAAyABIAAAAAAAAAAAAzABIAAAAAAAAAAAA0ABIAAAAAAAAAAAA1ABIAAAAAAAAAAAA2ABIAAAAAAAAAAAA3ABIAAAAAAAAAAAA4ABIAAAAAAAAAAAA5ABIAAAAAAAAAAAA6ABIAAAAAAAAAAAA7ABIAAAAAAAAAAAA8ABIAAAAAAAAAAAA9ABIAAAAAAAAAAAA+ABIAAAAAAAAAAAA/ABIAAAAAAAAAAABAABIAAAAAAAAAAABBABIAAAAAAAAAAABCABIAAAAAAAAAAAA=")
+tile_set = ExtResource("6_lcg3f")
+
+[node name="Camera" parent="." unique_id=1564130739 instance=ExtResource("7_h4mm4")]
+limit_right = 1100
+
+[node name="movingPlatform" type="Node" parent="." unique_id=414055692]
+
+[node name="MovingPlatform4" parent="movingPlatform" unique_id=1689027099 instance=ExtResource("8_im56n")]
+position = Vector2(672, 175)
+time = 2
+
+[node name="Target" parent="movingPlatform/MovingPlatform4" index="1" unique_id=1089880490]
+position = Vector2(273, 0)
+
+[node name="MovingPlatform" parent="movingPlatform" unique_id=1053284867 instance=ExtResource("8_im56n")]
+z_index = 1
+position = Vector2(89, 150)
+
+[node name="Target" parent="movingPlatform/MovingPlatform" index="1" unique_id=1089880490]
+position = Vector2(103, -102)
+
+[node name="MovingPlatform2" parent="movingPlatform" unique_id=1028260028 instance=ExtResource("8_im56n")]
+z_index = 1
+position = Vector2(417, 48)
+
+[node name="Target" parent="movingPlatform/MovingPlatform2" index="1" unique_id=1089880490]
+position = Vector2(-193, 0)
+
+[node name="MovingPlatform3" parent="movingPlatform" unique_id=1300671132 instance=ExtResource("8_im56n")]
+position = Vector2(641, 175)
+
+[node name="Target" parent="movingPlatform/MovingPlatform3" index="1" unique_id=1089880490]
+position = Vector2(0, -127)
+
+[node name="brokenBlock" type="Node" parent="." unique_id=418859244]
+
+[node name="brokenblock" parent="brokenBlock" unique_id=2102792947 instance=ExtResource("9_f51i3")]
+position = Vector2(441, 48)
+
+[node name="brokenblock2" parent="brokenBlock" unique_id=1857148405 instance=ExtResource("9_f51i3")]
+position = Vector2(457, 48)
+
+[node name="brokenblock3" parent="brokenBlock" unique_id=1110999540 instance=ExtResource("9_f51i3")]
+position = Vector2(473, 48)
+
+[node name="brokenblock4" parent="brokenBlock" unique_id=270922805 instance=ExtResource("9_f51i3")]
+position = Vector2(489, 48)
+
+[node name="brokenblock5" parent="brokenBlock" unique_id=416078249 instance=ExtResource("9_f51i3")]
+position = Vector2(505, 48)
+
+[node name="brokenblock6" parent="brokenBlock" unique_id=1263757503 instance=ExtResource("9_f51i3")]
+position = Vector2(521, 48)
+
+[node name="brokenblock7" parent="brokenBlock" unique_id=1231371151 instance=ExtResource("9_f51i3")]
+position = Vector2(537, 48)
+
+[node name="brokenblock8" parent="brokenBlock" unique_id=254072357 instance=ExtResource("9_f51i3")]
+position = Vector2(553, 48)
+
+[node name="brokenblock9" parent="brokenBlock" unique_id=247539585 instance=ExtResource("9_f51i3")]
+position = Vector2(569, 48)
+
+[node name="brokenblock10" parent="brokenBlock" unique_id=126179200 instance=ExtResource("9_f51i3")]
+position = Vector2(585, 48)
+
+[node name="brokenblock11" parent="brokenBlock" unique_id=976690024 instance=ExtResource("9_f51i3")]
+position = Vector2(601, 48)
+
+[node name="brokenblock12" parent="brokenBlock" unique_id=806631747 instance=ExtResource("9_f51i3")]
+position = Vector2(617, 48)
+
+[node name="skeleton" parent="." unique_id=1495823862 instance=ExtResource("10_kbo12")]
+position = Vector2(499, 20)
+
+[node name="levelEnd" parent="." unique_id=2015544418 instance=ExtResource("11_4mgo4")]
+position = Vector2(1048, 111)
+next_level = "orquestrador"
+
+[node name="player1" parent="." unique_id=2115965971 instance=ExtResource("12_gplev")]
+position = Vector2(15, 167)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2051328355]
+
+[node name="control" type="Control" parent="HUD" unique_id=1047543307]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_im56n")
+default_minutes = 2
+default_seconds = 59
+
+[node name="clock_timer" type="Timer" parent="HUD/control" unique_id=1758518749]
+autostart = true
+
+[node name="container" type="MarginContainer" parent="HUD/control" unique_id=860923983]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="coins_container" type="HBoxContainer" parent="HUD/control/container" unique_id=411086180]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="coin_icon" type="TextureRect" parent="HUD/control/container/coins_container" unique_id=1098990931]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = SubResource("AnimatedTexture_5xtfg")
+
+[node name="coins_counter" type="Label" parent="HUD/control/container/coins_container" unique_id=786027917]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("18_2qw3r")
+theme_override_font_sizes/font_size = 8
+text = "0000"
+vertical_alignment = 1
+
+[node name="timer_container" type="HBoxContainer" parent="HUD/control/container" unique_id=45402408]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="timer_label" type="Label" parent="HUD/control/container/timer_container" unique_id=1135730280]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("18_2qw3r")
+theme_override_font_sizes/font_size = 8
+text = "TIMER:"
+vertical_alignment = 1
+
+[node name="timer_counter" type="Label" parent="HUD/control/container/timer_container" unique_id=1648495372]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("18_2qw3r")
+theme_override_font_sizes/font_size = 8
+text = "00:00"
+vertical_alignment = 1
+
+[node name="score_container" type="HBoxContainer" parent="HUD/control/container" unique_id=1270580926]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="score_label" type="Label" parent="HUD/control/container/score_container" unique_id=995246370]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("18_2qw3r")
+theme_override_font_sizes/font_size = 8
+text = "SCORE:"
+vertical_alignment = 1
+
+[node name="score_coutner" type="Label" parent="HUD/control/container/score_container" unique_id=1467266189]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("18_2qw3r")
+theme_override_font_sizes/font_size = 8
+text = "000000"
+vertical_alignment = 1
+
+[node name="life_container" type="HBoxContainer" parent="HUD/control/container" unique_id=1406123978]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 2
+
+[node name="life_icon" type="TextureRect" parent="HUD/control/container/life_container" unique_id=518573332]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("19_8l7ir")
+stretch_mode = 5
+flip_h = true
+
+[node name="life_seperator" type="Label" parent="HUD/control/container/life_container" unique_id=27618821]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("18_2qw3r")
+theme_override_font_sizes/font_size = 8
+text = "x"
+vertical_alignment = 1
+
+[node name="life_counter" type="Label" parent="HUD/control/container/life_container" unique_id=1858283267]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("18_2qw3r")
+theme_override_font_sizes/font_size = 8
+text = "03"
+vertical_alignment = 1
+
+[connection signal="timeout" from="HUD/control/clock_timer" to="HUD/control" method="_on_clock_timer_timeout"]
+
+[editable path="movingPlatform/MovingPlatform4"]
+[editable path="movingPlatform/MovingPlatform"]
+[editable path="movingPlatform/MovingPlatform2"]
+[editable path="movingPlatform/MovingPlatform3"]

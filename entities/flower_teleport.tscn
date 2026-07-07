@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwewqfn38it5y"]
+
+[ext_resource type="Script" uid="uid://chye3pgkm0vq8" path="res://scripts/flower_teleport.gd" id="1_xqqf8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3gwh5"]
+
+[node name="flower_teleport" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_xqqf8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_3gwh5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

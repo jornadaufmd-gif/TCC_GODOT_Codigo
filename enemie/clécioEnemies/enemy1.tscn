@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://dqfip5wu2vihu"]
+
+[ext_resource type="Script" uid="uid://r84hdg5wyml6" path="res://enemie/clécioEnemies/enemy1.gd" id="1_70o0h"]
+[ext_resource type="Texture2D" uid="uid://c1lnqfpmir4e8" path="res://Sprite Pack 2/1 - Onion Lad/Hurt (16 x 16).png" id="2_k0c5j"]
+[ext_resource type="Texture2D" uid="uid://fra53l1j6mfd" path="res://Sprite Pack 2/1 - Onion Lad/Idle (16 x 16).png" id="3_70o0h"]
+[ext_resource type="Texture2D" uid="uid://b7nrua4jber7b" path="res://Sprite Pack 2/1 - Onion Lad/Run_&_Jump (16 x 16).png" id="4_infqy"]
+[ext_resource type="PackedScene" uid="uid://1yf4m1yon5yh" path="res://enemie/hitbox/hitboxcelcio.tscn" id="5_70o0h"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_70o0h"]
+radius = 4.0
+height = 14.0
+
+[sub_resource type="Animation" id="Animation_infqy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_70o0h")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("texture:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("texture:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_5i2oq"]
+resource_name = "hurt"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_k0c5j")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("texture:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("texture:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_v3h6j"]
+resource_name = "stand"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_70o0h")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("texture:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("texture:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.10297519),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_h65um"]
+resource_name = "walk"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_infqy")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("texture:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("texture:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.10242554),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ske75"]
+_data = {
+&"RESET": SubResource("Animation_infqy"),
+&"hurt": SubResource("Animation_5i2oq"),
+&"stand": SubResource("Animation_v3h6j"),
+&"walk": SubResource("Animation_h65um")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_infqy"]
+size = Vector2(12, 2)
+
+[node name="Enemy1" type="CharacterBody2D" unique_id=676926076 groups=["enemiesCelcio"]]
+collision_layer = 32768
+collision_mask = 16385
+script = ExtResource("1_70o0h")
+
+[node name="texture" type="Sprite2D" parent="." unique_id=405544401]
+position = Vector2(0, -8)
+texture = ExtResource("3_70o0h")
+hframes = 2
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=1899427465]
+position = Vector2(0, -4)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_70o0h")
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=1297511141 groups=["enemiesCelcio"]]
+libraries/ = SubResource("AnimationLibrary_ske75")
+autoplay = &"walk"
+
+[node name="wall_detector" type="RayCast2D" parent="." unique_id=1493795573]
+position = Vector2(0, -6)
+target_position = Vector2(8, 0)
+collision_mask = 32769
+
+[node name="hitbox" parent="." unique_id=284119076 instance=ExtResource("5_70o0h")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1400376205]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_infqy")
+debug_color = Color(0.99999994, 0, 0.10372952, 0.41960785)

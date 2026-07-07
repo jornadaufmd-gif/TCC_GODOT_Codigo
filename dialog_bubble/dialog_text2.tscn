@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://djgicvn8uqlha"]
+
+[ext_resource type="Script" uid="uid://tgi1kh6gtqod" path="res://dialog_bubble/dialog_text_2.gd" id="1_rsth6"]
+[ext_resource type="Texture2D" uid="uid://dftyh5oxg6ma0" path="res://sprites/Ui/Dialog_Box(16 x 16).png" id="2_kvbij"]
+[ext_resource type="FontFile" uid="uid://ddoh0juwr2tj4" path="res://sprites/Font/fonts2d/RetroSans.ttf" id="3_xf84g"]
+
+[node name="dialog_text" type="MarginContainer" unique_id=1004419030]
+anchors_preset = -1
+anchor_top = 0.034
+anchor_right = 0.057000004
+anchor_bottom = 0.120000005
+offset_left = 46.0
+offset_top = -1.0720005
+offset_right = 46.199997
+offset_bottom = -0.960001
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rsth6")
+
+[node name="background" type="NinePatchRect" parent="." unique_id=801680808]
+layout_mode = 2
+texture = ExtResource("2_kvbij")
+region_rect = Rect2(0, 0, 16, 16)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="label_margin" type="MarginContainer" parent="." unique_id=64401458]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+
+[node name="text_label" type="Label" parent="label_margin" unique_id=1978615499]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_xf84g")
+theme_override_font_sizes/font_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="letter_timer_display" type="Timer" parent="." unique_id=663107746]
+one_shot = true
+
+[connection signal="timeout" from="letter_timer_display" to="." method="_on_letter_timer_display_timeout"]

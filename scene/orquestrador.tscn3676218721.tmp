@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dyyq8eeo6qy0x"]
+
+[ext_resource type="Script" uid="uid://d3alldqhr6ffm" path="res://scripts/orquestrador.gd" id="1_657bt"]
+[ext_resource type="PackedScene" uid="uid://b7be7421gw22n" path="res://scene/menu_opções.tscn" id="3_mwegm"]
+[ext_resource type="PackedScene" uid="uid://bmpg7migkabc6" path="res://scene/tela_do_jogo2.tscn" id="4_657bt"]
+[ext_resource type="Script" uid="uid://3qfo0c0osrn2" path="res://scripts/menu_opções.gd" id="4_vn770"]
+
+[node name="Orquestrador" type="Node" unique_id=291365138]
+script = ExtResource("1_657bt")
+
+[node name="Menu_Opções" parent="." unique_id=1421397654 instance=ExtResource("3_mwegm")]
+script = ExtResource("4_vn770")
+
+[node name="Tela_do_Jogo" parent="." unique_id=2120741534 instance=ExtResource("4_657bt")]
+
+[connection signal="pressed" from="Menu_Opções/MarginContainer/PanelContainer/VBoxContainer/Voltar ao Menu" to="." method="_on_voltar_ao_menu_pressed"]
+[connection signal="pressed" from="Tela_do_Jogo/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Tela_do_Jogo/Settings" to="." method="_on_settings_pressed"]
+
+[editable path="Menu_Opções"]
+[editable path="Tela_do_Jogo"]

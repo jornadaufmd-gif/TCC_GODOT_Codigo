@@ -1,0 +1,22 @@
+extends Area2D
+
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+
+var speed = 80
+var direction = 1
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	position.x += speed * delta * direction
+
+func set_direction(skeleton_direction):
+	self.direction = skeleton_direction
+	anim.flip_h = direction < 0
+	
+func _on_self_destruct_timer_timeout() -> void:
+	queue_free()#destroi o objeto da cena
+
+func _on_area_entered(_area: Area2D) -> void:#osso bateu no player ele some
+	queue_free()
+
+func _on_body_entered(_body: Node2D) -> void:#osso bateu no terrain ele some
+	queue_free()

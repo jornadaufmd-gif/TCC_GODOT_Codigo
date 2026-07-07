@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://tosle08hl2y7"]
+
+[ext_resource type="Script" uid="uid://cfcyl06gbyglb" path="res://enemie/clécioEnemies/rocket_cherry.gd" id="1_by25e"]
+[ext_resource type="Texture2D" uid="uid://dcsq1c6xeoi2y" path="res://Sprite Pack 2/7 - Rocket Cherry/Flying (16 x 32).png" id="2_oxvw1"]
+[ext_resource type="Texture2D" uid="uid://d5dr6g1trno5" path="res://Sprite Pack 2/7 - Rocket Cherry/Hurt_Falling (16 x 32).png" id="3_3l56x"]
+[ext_resource type="PackedScene" uid="uid://1yf4m1yon5yh" path="res://enemie/hitbox/hitboxcelcio.tscn" id="4_ncdyg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmlr7"]
+atlas = ExtResource("2_oxvw1")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0pcx"]
+atlas = ExtResource("2_oxvw1")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_di7ws"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmlr7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0pcx")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3l56x")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_by25e"]
+size = Vector2(7.992249, 10.996073)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxvw1"]
+size = Vector2(15, 4)
+
+[sub_resource type="Curve2D" id="Curve2D_5j0aw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -112)
+}
+point_count = 2
+
+[sub_resource type="Animation" id="Animation_08pf6"]
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("path2D/path_follow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_c010u"]
+resource_name = "patrol"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("path2D/path_follow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_or4st"]
+_data = {
+&"RESET": SubResource("Animation_08pf6"),
+&"patrol": SubResource("Animation_c010u")
+}
+
+[node name="BasePatrol" type="Node2D" unique_id=985547591 groups=["enemiesCelcio"]]
+
+[node name="RocketCherry" type="CharacterBody2D" parent="." unique_id=1519893700 groups=["enemiesCelcio"]]
+position = Vector2(0, -112)
+collision_layer = 32768
+collision_mask = 16385
+script = ExtResource("1_by25e")
+enemy_score = 200
+
+[node name="anim" type="AnimatedSprite2D" parent="RocketCherry" unique_id=359959472]
+position = Vector2(0, -10)
+sprite_frames = SubResource("SpriteFrames_di7ws")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="collision" type="CollisionShape2D" parent="RocketCherry" unique_id=971728899]
+position = Vector2(0.49806952, -1.998085)
+rotation = 1.5746424
+shape = SubResource("RectangleShape2D_by25e")
+
+[node name="hitbox" parent="RocketCherry" unique_id=284119076 instance=ExtResource("4_ncdyg")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RocketCherry/hitbox" unique_id=521635217]
+position = Vector2(0.5, -10)
+shape = SubResource("RectangleShape2D_oxvw1")
+debug_color = Color(0.9907188, 0, 0.28060484, 0.41960785)
+
+[node name="path2D" type="Path2D" parent="." unique_id=1079872126]
+curve = SubResource("Curve2D_5j0aw")
+
+[node name="path_follow2D" type="PathFollow2D" parent="path2D" unique_id=1567055808]
+position = Vector2(0, -112)
+progress = 112.0
+rotates = false
+
+[node name="remote" type="RemoteTransform2D" parent="path2D/path_follow2D" unique_id=944149411]
+remote_path = NodePath("../../../RocketCherry")
+
+[node name="spawn_enemy" type="Marker2D" parent="." unique_id=171200994]
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=270798717]
+libraries/ = SubResource("AnimationLibrary_or4st")
+autoplay = &"patrol"
+speed_scale = 0.4
+
+[connection signal="body_entered" from="RocketCherry/hitbox" to="RocketCherry" method="_on_hitbox_body_entered"]

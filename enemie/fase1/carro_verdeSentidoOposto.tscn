@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dy0u47prfal58"]
+
+[ext_resource type="Script" uid="uid://bjcxg20n78mw" path="res://enemie/fase1/carro_verde_sentido_oposto.gd" id="1_hgy0o"]
+[ext_resource type="Texture2D" uid="uid://bdetr2hf3ks23" path="res://sprites/Seasonal Tilesets/7-pedro-tileset/carro verde.png" id="2_fqu5p"]
+[ext_resource type="Texture2D" uid="uid://cfuh6e87evgdc" path="res://sprites/Seasonal Tilesets/7-pedro-tileset/Carro verde quebrado modelado .png" id="4_iklh2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqu5p"]
+atlas = ExtResource("4_iklh2")
+region = Rect2(512, 384, 512, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2txx"]
+atlas = ExtResource("2_fqu5p")
+region = Rect2(512, 0, 512, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51lb2"]
+atlas = ExtResource("2_fqu5p")
+region = Rect2(0, 384, 512, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bso2m"]
+atlas = ExtResource("4_iklh2")
+region = Rect2(512, 0, 512, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3un3"]
+atlas = ExtResource("4_iklh2")
+region = Rect2(0, 384, 512, 384)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ukrpv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqu5p")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2txx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51lb2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2txx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51lb2")
+}],
+"loop": true,
+"name": &"walk_1",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bso2m")
+}],
+"loop": true,
+"name": &"walk_2",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3un3")
+}],
+"loop": true,
+"name": &"walk_3",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1mwoo"]
+radius = 19.538464
+height = 48.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lgk3k"]
+size = Vector2(45.23077, 36.846153)
+
+[node name="CarroV" type="CharacterBody2D" unique_id=1337942010]
+scale = Vector2(0.65, 0.65)
+collision_layer = 0
+script = ExtResource("1_hgy0o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1056729644]
+z_index = 5
+position = Vector2(0, 1.5384617)
+sprite_frames = SubResource("SpriteFrames_ukrpv")
+animation = &"walk_1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2103422091 groups=["enemiesCelcio"]]
+position = Vector2(-3.0769234, 1.5384616)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1mwoo")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1187737714 groups=["Enemies"]]
+position = Vector2(-10.769232, 4.615385)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=441150196]
+position = Vector2(6.615387, -4.5769224)
+shape = SubResource("RectangleShape2D_lgk3k")
+debug_color = Color(0.868472, 0.326806, 0.354313, 0.42)
+
+[node name="WallDetector" type="RayCast2D" parent="." unique_id=1793913846]
+position = Vector2(1, 12)
+target_position = Vector2(12, 0)

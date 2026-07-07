@@ -1,0 +1,516 @@
+[gd_scene format=3 uid="uid://b0bt3xi8n5p2n"]
+
+[ext_resource type="Theme" uid="uid://y1llmm8qlaqp" path="res://themes/ButtonThemeOfficial.tres" id="1_adse7"]
+[ext_resource type="FontFile" uid="uid://ddoh0juwr2tj4" path="res://sprites/Font/fonts2d/RetroSans.ttf" id="2_qku5f"]
+[ext_resource type="Texture2D" uid="uid://bdhot0nhwgpt8" path="res://sprites/keyboard/SimpleKeys/Classic/Light/ClassicLightMaster.png" id="2_r0y6n"]
+[ext_resource type="Texture2D" uid="uid://y225j4tfuq5f" path="res://sprites/PNG/Grey/Double/slide_horizontal_color.png" id="3_m3aqt"]
+[ext_resource type="Texture2D" uid="uid://b7hxmdv4ljbn0" path="res://sprites/PNG/Grey/Double/arrow_decorative_w_small.png" id="4_awl60"]
+[ext_resource type="Texture2D" uid="uid://xhcl3x73yuw6" path="res://sprites/PNG/Red/Double/check_square_color_cross.png" id="6_awl60"]
+[ext_resource type="Texture2D" uid="uid://0dbweoiev2oy" path="res://sprites/PNG/Red/Double/check_square_grey_cross.png" id="7_5audg"]
+
+[sub_resource type="Gradient" id="Gradient_ny5oe"]
+offsets = PackedFloat32Array(0, 0.9949495)
+colors = PackedColorArray(0.19797984, 0, 0.03912624, 1, 0.7921569, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2ay4l"]
+gradient = SubResource("Gradient_ny5oe")
+fill = 1
+fill_from = Vector2(0.491453, 0.525641)
+repeat = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_adse7"]
+texture = SubResource("GradientTexture2D_2ay4l")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5audg"]
+texture = ExtResource("6_awl60")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qn0tw"]
+texture = ExtResource("7_5audg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iw8vc"]
+texture = ExtResource("6_awl60")
+
+[node name="Comands" type="Control" unique_id=103024354]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_vertical_guides_ = [-120.0, 200.0, 60.0, 340.0]
+metadata/_edit_horizontal_guides_ = [104.0]
+
+[node name="Panel" type="Panel" parent="." unique_id=784167128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_adse7")
+
+[node name="Label" type="Label" parent="Panel" unique_id=452902349]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.37725002
+anchor_top = 0.038461547
+anchor_right = 0.62275004
+anchor_bottom = 0.17815386
+offset_left = 3.5999908
+offset_right = -3.600006
+offset_bottom = -0.05600357
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 16
+text = "Movimentação"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AndarEsuqerda" type="Label" parent="Panel" unique_id=90537381]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.19450001
+anchor_top = 0.5340384
+anchor_right = 0.325
+anchor_bottom = 0.61069214
+offset_left = 0.19999695
+offset_top = -0.08001709
+offset_bottom = -0.024002075
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 9
+text = "Andar para 
+Esquerda"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Agachar" type="Label" parent="Panel" unique_id=1274359051]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4395
+anchor_top = 0.7359616
+anchor_right = 0.57
+anchor_bottom = 0.80300003
+offset_left = 0.19999695
+offset_top = -0.08001709
+offset_bottom = -0.024002075
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 8
+text = "Agachar"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AndarDireita" type="Label" parent="Panel" unique_id=1249221813]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.69449997
+anchor_top = 0.53884625
+anchor_right = 0.825
+anchor_bottom = 0.61550003
+offset_left = 0.19999695
+offset_top = -0.08001709
+offset_bottom = -0.024002075
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 9
+text = "Andar para 
+Direita"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SHIFT" type="Label" parent="Panel" unique_id=2004119793]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.84449995
+anchor_top = 0.7936539
+anchor_right = 0.975
+anchor_bottom = 0.86069244
+offset_left = 0.19999695
+offset_top = -0.08001709
+offset_bottom = -0.024002075
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 9
+text = "Deslizar"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="pular" type="Label" parent="Panel" unique_id=1956423961]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4345
+anchor_top = 0.19269238
+anchor_right = 0.565
+anchor_bottom = 0.25973094
+offset_left = 0.19999695
+offset_top = -0.08001709
+offset_bottom = -0.024002075
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 9
+text = "Pular"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Interação" type="Label" parent="Panel" unique_id=486972328]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.014500008
+anchor_top = 0.620577
+anchor_right = 0.145
+anchor_bottom = 0.6876155
+offset_left = 6.199997
+offset_top = -0.08001709
+offset_right = 52.199997
+offset_bottom = 11.919987
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 10
+text = "Pausar"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="pause" type="Label" parent="Panel" unique_id=1524704173]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.014500008
+anchor_top = 0.20230778
+anchor_right = 0.145
+anchor_bottom = 0.2693463
+offset_left = 6.199997
+offset_top = -0.08001709
+offset_right = 52.199997
+offset_bottom = 11.919987
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 10
+text = "Interações"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="animações" type="Label" parent="Panel" unique_id=2105563892]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01449997
+anchor_top = 0.20230778
+anchor_right = 0.145
+anchor_bottom = 0.2693463
+offset_left = 286.2
+offset_top = -0.08001709
+offset_right = 332.2
+offset_bottom = 11.919987
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 10
+text = "Animações"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TUDO" type="Node2D" parent="." unique_id=1913064963]
+
+[node name="cetaDir" type="Node2D" parent="TUDO" unique_id=764292259]
+position = Vector2(0, -7)
+
+[node name="dir" type="Sprite2D" parent="TUDO/cetaDir" unique_id=1301643693]
+position = Vector2(265.80966, 128.6405)
+rotation = -3.1415925
+scale = Vector2(0.16046701, 0.18001027)
+texture = ExtResource("3_m3aqt")
+centered = false
+
+[node name="dir2" type="Sprite2D" parent="TUDO/cetaDir" unique_id=17423477]
+position = Vector2(274.94504, 131.425)
+rotation = -3.1415925
+scale = Vector2(0.34701455, 0.2425105)
+texture = ExtResource("4_awl60")
+centered = false
+
+[node name="cetaEsq" type="Node2D" parent="TUDO" unique_id=843571592]
+position = Vector2(0, -7)
+
+[node name="esq" type="Sprite2D" parent="TUDO/cetaEsq" unique_id=537837697]
+position = Vector2(135, 122)
+scale = Vector2(0.16472292, 0.18001027)
+texture = ExtResource("3_m3aqt")
+centered = false
+
+[node name="esq2" type="Sprite2D" parent="TUDO/cetaEsq" unique_id=773975483]
+position = Vector2(126, 119)
+scale = Vector2(0.34701455, 0.2425105)
+texture = ExtResource("4_awl60")
+centered = false
+
+[node name="cetaBaixo" type="Node2D" parent="TUDO" unique_id=1724676826]
+position = Vector2(0, -7)
+
+[node name="baixo" type="Sprite2D" parent="TUDO/cetaBaixo" unique_id=1835455543]
+position = Vector2(196.99998, 160.10211)
+rotation = -1.5707964
+scale = Vector2(0.17541872, 0.18001027)
+texture = ExtResource("3_m3aqt")
+centered = false
+
+[node name="baixo2" type="Sprite2D" parent="TUDO/cetaBaixo" unique_id=2139162307]
+position = Vector2(193.405, 164)
+rotation = -1.5707964
+scale = Vector2(0.34701455, 0.26475832)
+texture = ExtResource("4_awl60")
+centered = false
+
+[node name="cetaPulo" type="Node2D" parent="TUDO" unique_id=587671381]
+position = Vector2(0, -7)
+
+[node name="baixo" type="Sprite2D" parent="TUDO/cetaPulo" unique_id=1387715310]
+position = Vector2(202.64047, 62)
+rotation = 1.5707964
+scale = Vector2(0.21832246, 0.18001027)
+texture = ExtResource("3_m3aqt")
+centered = false
+
+[node name="baixo2" type="Sprite2D" parent="TUDO/cetaPulo" unique_id=2000920107]
+position = Vector2(205.61998, 58)
+rotation = 1.5707964
+scale = Vector2(0.34701455, 0.2425105)
+texture = ExtResource("4_awl60")
+centered = false
+
+[node name="w,a,s,d2" type="Node2D" parent="TUDO" unique_id=941959558]
+position = Vector2(0, -7)
+
+[node name="up" type="Sprite2D" parent="TUDO/w,a,s,d2" unique_id=422043271]
+visible = false
+position = Vector2(269.185, 85.9575)
+scale = Vector2(2.455, 2.455)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(191.97719, 132.0724, 14.940384, 13.805664)
+
+[node name="left" type="Sprite2D" parent="TUDO/w,a,s,d2" unique_id=1505829766]
+visible = false
+position = Vector2(228.185, 123.9575)
+scale = Vector2(2.455, 2.455)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(177.99045, 150.15764, 14.964905, 13.848114)
+
+[node name="down" type="Sprite2D" parent="TUDO/w,a,s,d2" unique_id=476225878]
+visible = false
+position = Vector2(269.185, 123.9575)
+scale = Vector2(2.455, 2.455)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(199.97534, 150.1831, 14.924301, 13.80751)
+
+[node name="right" type="Sprite2D" parent="TUDO/w,a,s,d2" unique_id=1055303068]
+visible = false
+position = Vector2(310.185, 123.9575)
+scale = Vector2(2.455, 2.455)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(222.06065, 150.28464, 14.741562, 13.635941)
+
+[node name="ArrowKeys" type="Node2D" parent="TUDO" unique_id=1510226607]
+position = Vector2(40.000004, 19)
+scale = Vector2(0.8, 0.8)
+
+[node name="up" type="Sprite2D" parent="TUDO/ArrowKeys" unique_id=1488888031]
+position = Vector2(199.955, 86.185)
+scale = Vector2(2.455, 2.455)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(145.99915, 284.01114, 14.991943, 14.002594)
+
+[node name="left" type="Sprite2D" parent="TUDO/ArrowKeys" unique_id=2056758115]
+position = Vector2(159.18501, 124.185005)
+scale = Vector2(2.455, 2.455)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(122.04193, 302.05313, 14.952454, 13.890717)
+
+[node name="down" type="Sprite2D" parent="TUDO/ArrowKeys" unique_id=1424847089]
+position = Vector2(199.995, 124.37)
+scale = Vector2(2.455, 2.455)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(145.95885, 302.09384, 15.103012, 13.882538)
+
+[node name="right" type="Sprite2D" parent="TUDO/ArrowKeys" unique_id=229682585]
+position = Vector2(241.36, 124.37)
+scale = Vector2(2.455, 2.455)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(169.981, 302.02975, 14.951981, 14.029022)
+
+[node name="shift" type="Node2D" parent="TUDO" unique_id=947575491]
+position = Vector2(-12, 0)
+
+[node name="baixo" type="Sprite2D" parent="TUDO/shift" unique_id=472980266]
+position = Vector2(349.9179, 175.6405)
+rotation = 3.1415927
+scale = Vector2(0.21832246, 0.18001027)
+texture = ExtResource("3_m3aqt")
+centered = false
+
+[node name="baixo2" type="Sprite2D" parent="TUDO/shift" unique_id=1716637032]
+position = Vector2(358, 178.525)
+rotation = 3.1415927
+scale = Vector2(0.34701455, 0.2425105)
+texture = ExtResource("4_awl60")
+centered = false
+
+[node name="shift" type="Sprite2D" parent="TUDO/shift" unique_id=866622690]
+position = Vector2(308, 172.00002)
+scale = Vector2(1.2677151, 1.2677151)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(403.9967, 168.0022, 42.025574, 14.053574)
+
+[node name="space" type="Node2D" parent="TUDO" unique_id=1938500156]
+
+[node name="pular" type="Label" parent="TUDO/space" unique_id=719823605]
+anchors_preset = -1
+anchor_left = 0.4345
+anchor_top = 0.17346162
+anchor_right = 0.565
+anchor_bottom = 0.24050015
+offset_left = 103.0
+offset_top = 179.0
+offset_right = 123.0
+offset_bottom = 189.0
+grow_horizontal = 2
+theme = ExtResource("1_adse7")
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("2_qku5f")
+theme_override_font_sizes/font_size = 9
+text = "Pular"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="baixo" type="Sprite2D" parent="TUDO/space" unique_id=2136547993]
+position = Vector2(133, 182.00002)
+rotation = 6.2831855
+scale = Vector2(0.21832246, 0.18001027)
+texture = ExtResource("3_m3aqt")
+centered = false
+
+[node name="baixo2" type="Sprite2D" parent="TUDO/space" unique_id=420183572]
+position = Vector2(126, 178.99998)
+rotation = 6.2831855
+scale = Vector2(0.34701455, 0.2425105)
+texture = ExtResource("4_awl60")
+centered = false
+
+[node name="left3" type="Sprite2D" parent="TUDO/space" unique_id=1914409986]
+position = Vector2(200.00002, 184.00002)
+scale = Vector2(1.518, 1.518)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(237.01051, 185.97002, 65.077896, 14.010529)
+
+[node name="Interaçoes" type="Node2D" parent="TUDO" unique_id=1468477937]
+
+[node name="I" type="Sprite2D" parent="TUDO/Interaçoes" unique_id=785398779]
+position = Vector2(43.000004, 76)
+scale = Vector2(1.964, 1.964)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(323.9886, 131.97789, 14.935181, 14.012222)
+
+[node name="O" type="Sprite2D" parent="TUDO/Interaçoes" unique_id=843734763]
+position = Vector2(77, 76.000015)
+scale = Vector2(1.964, 1.964)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(345.85382, 132.11208, 15.127319, 13.80748)
+
+[node name="animações" type="Node2D" parent="TUDO" unique_id=57922943]
+position = Vector2(274, 0)
+
+[node name="I" type="Sprite2D" parent="TUDO/animações" unique_id=1310095384]
+position = Vector2(49, 76)
+scale = Vector2(1.964, 1.964)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(157.02826, 114.07629, 14.857101, 13.844414)
+
+[node name="O" type="Sprite2D" parent="TUDO/animações" unique_id=128957035]
+position = Vector2(83, 76)
+scale = Vector2(1.964, 1.964)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(178.92706, 114.08399, 14.97818, 13.938026)
+
+[node name="animações2" type="Node2D" parent="TUDO" unique_id=525570158]
+position = Vector2(274, 0)
+
+[node name="esc" type="Sprite2D" parent="TUDO/animações2" unique_id=1432255424]
+position = Vector2(-214.00002, 165)
+scale = Vector2(1.964, 1.964)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(363.95004, 295.07156, 15.025787, 13.807465)
+
+[node name="e" type="Sprite2D" parent="TUDO/animações2" unique_id=1819415297]
+position = Vector2(-220.455, 164.03601)
+scale = Vector2(1.3820028, 1.4820017)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(216.99547, 134.02464, 5.052948, 4.9461975)
+
+[node name="s" type="Sprite2D" parent="TUDO/animações2" unique_id=786269810]
+position = Vector2(-213.73, 165.025)
+scale = Vector2(1.165, 1.104)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(202.9892, 152.05704, 4.951523, 4.951523)
+
+[node name="c" type="Sprite2D" parent="TUDO/animações2" unique_id=209661836]
+position = Vector2(-207.705, 165.025)
+scale = Vector2(1.165, 1.104)
+texture = ExtResource("2_r0y6n")
+region_enabled = true
+region_rect = Rect2(231.08368, 169.99736, 4.8540344, 4.9170837)
+
+[node name="VoltarAoMenu" type="Button" parent="." unique_id=346427258]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9175
+anchor_top = 0.067307696
+anchor_right = 0.955
+anchor_bottom = 0.086538464
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5audg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qn0tw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_iw8vc")
+metadata/_edit_use_anchors_ = true

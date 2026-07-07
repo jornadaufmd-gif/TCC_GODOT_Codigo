@@ -1,0 +1,23 @@
+[gd_resource type="Theme" format=3 uid="uid://y1llmm8qlaqp"]
+
+[ext_resource type="FontFile" uid="uid://di83nmna3cken" path="res://sprites/Font/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/fonts/connection/Connection.otf" id="1_2luin"]
+[ext_resource type="StyleBox" uid="uid://0ghybyme6awl" path="res://themes/normalButton.tres" id="1_x4req"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jmc3w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15pkb"]
+bg_color = Color(0, 0.81960785, 0.85490197, 1)
+border_width_top = 3
+border_color = Color(0, 0.41568628, 0.43529412, 0.019607844)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[resource]
+Button/fonts/font = ExtResource("1_2luin")
+Button/styles/focus = SubResource("StyleBoxEmpty_jmc3w")
+Button/styles/hover = ExtResource("1_x4req")
+Button/styles/normal = ExtResource("1_x4req")
+Button/styles/pressed = SubResource("StyleBoxFlat_15pkb")
+Label/fonts/font = ExtResource("1_2luin")

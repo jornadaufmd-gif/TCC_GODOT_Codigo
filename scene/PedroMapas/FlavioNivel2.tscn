@@ -1,0 +1,252 @@
+[gd_scene format=4 uid="uid://c1ek35l1r0ctn"]
+
+[ext_resource type="PackedScene" uid="uid://b3n6ud8suewom" path="res://entities/flavio.tscn" id="2_jc1kj"]
+[ext_resource type="PackedScene" uid="uid://celbsttu5pysf" path="res://entities/camera.tscn" id="3_usi1k"]
+[ext_resource type="TileSet" uid="uid://sjvxaajw3n5w" path="res://tiles/terrain.tres" id="9_q6lbl"]
+[ext_resource type="TileSet" uid="uid://csdlksu6jxt54" path="res://tiles/decoration.tres" id="11_0g8gv"]
+[ext_resource type="Texture2D" uid="uid://8e8ggksf5wyc" path="res://sprites/Seasonal Tilesets/Pedro-Mapa2/Relogio.png" id="14_5ykoc"]
+[ext_resource type="PackedScene" uid="uid://cvpjjj7dxxgg4" path="res://entities/level_end.tscn" id="14_gpkfq"]
+[ext_resource type="Texture2D" uid="uid://b66hxmwh5mopq" path="res://sprites/Seasonal Tilesets/Pedro-Mapa2/Parede_de_fundo.png" id="14_s6t67"]
+[ext_resource type="Texture2D" uid="uid://63tgm2st2q6x" path="res://sprites/Seasonal Tilesets/Pedro-Mapa2/quadro.png" id="15_5g8wi"]
+[ext_resource type="Script" uid="uid://bul8fgxdues1x" path="res://scripts/hudManager.gd" id="15_etrrm"]
+[ext_resource type="Texture2D" uid="uid://8245dq325f4q" path="res://sprites/items/Common Pick-ups/00_Coin-Sprites.png" id="16_mxh5n"]
+[ext_resource type="Texture2D" uid="uid://dvj1ax8gshn3w" path="res://sprites/items/Common Pick-ups/01_Coin-Sprites.png" id="17_ner2j"]
+[ext_resource type="Texture2D" uid="uid://b0diinr2416ok" path="res://sprites/items/Common Pick-ups/02_Coin-Sprites.png" id="18_a5xfo"]
+[ext_resource type="Texture2D" uid="uid://tmk00uto2eo6" path="res://sprites/items/Common Pick-ups/03_Coin-Sprites.png" id="19_2sbm6"]
+[ext_resource type="FontFile" uid="uid://di83nmna3cken" path="res://sprites/Font/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/fonts/connection/Connection.otf" id="20_b6lpp"]
+[ext_resource type="Texture2D" uid="uid://drvsqc0exn8dn" path="res://sprites/items/Mini UI/resized-24x12.png" id="21_y6qv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vhvja"]
+size = Vector2(20, 195)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lm6ll"]
+size = Vector2(20, 195)
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_2gfag"]
+frames = 4
+speed_scale = 5.0
+frame_0/texture = ExtResource("16_mxh5n")
+frame_0/duration = 5.0
+frame_1/texture = ExtResource("17_ner2j")
+frame_1/duration = 5.0
+frame_2/texture = ExtResource("18_a5xfo")
+frame_2/duration = 5.0
+frame_3/texture = ExtResource("19_2sbm6")
+frame_3/duration = 5.0
+
+[node name="FlavioNivel2" type="Node2D" unique_id=1048840963]
+metadata/_edit_vertical_guides_ = [2992.0]
+
+[node name="player1" parent="." unique_id=2115965971 instance=ExtResource("2_jc1kj")]
+position = Vector2(204, 199)
+max_jump_count = 1
+player_life = 1
+
+[node name="Camera" parent="." unique_id=1743611892 instance=ExtResource("3_usi1k")]
+position = Vector2(24, 182)
+limit_top = 0
+limit_right = 2992
+limit_bottom = 224
+
+[node name="limit" type="StaticBody2D" parent="." unique_id=25105723]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="limit" unique_id=1913247476]
+visible = false
+position = Vector2(-8, 88)
+shape = SubResource("RectangleShape2D_vhvja")
+
+[node name="tilemaps" type="Node" parent="." unique_id=393508221]
+
+[node name="terrain" type="TileMapLayer" parent="tilemaps" unique_id=1333928404]
+z_index = 4
+tile_map_data = PackedByteArray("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AABNAA0ACAAQAAsAAABNAA4ACAAQAAwAAABOAA0ACAARAAsAAABOAA4ACAARAAwAAABPAA0ACAASAAsAAABPAA4ACAASAAwAAABQAA0ACAATAAsAAABQAA4ACAATAAwAAABRAA0ACAAUAAsAAABRAA4ACAAUAAwAAABSAA0ACAAVAAsAAABSAA4ACAAVAAwAAABTAA0ACAAAAAsAAABTAA4ACAAAAAwAAAAFAA0ACAABAAsAAAAFAA4ACAABAAwAAAAGAA0ACAACAAsAAAAGAA4ACAACAAwAAABUAA0ACAABAAsAAABUAA4ACAABAAwAAABVAA0ACAACAAsAAABVAA4ACAACAAwAAABWAA0ACAADAAsAAABWAA4ACAADAAwAAABXAA0ACAAEAAsAAABXAA4ACAAEAAwAAABYAA0ACAAFAAsAAABYAA4ACAAFAAwAAABZAA0ACAAGAAsAAABZAA4ACAAGAAwAAABaAA0ACAAHAAsAAABaAA4ACAAHAAwAAABbAA0ACAAIAAsAAABbAA4ACAAIAAwAAABcAA0ACAAJAAsAAABcAA4ACAAJAAwAAABdAA0ACAAKAAsAAABdAA4ACAAKAAwAAABeAA0ACAALAAsAAABeAA4ACAALAAwAAABfAA0ACAAMAAsAAABfAA4ACAAMAAwAAABgAA0ACAANAAsAAABgAA4ACAANAAwAAABhAA0ACAAOAAsAAABhAA4ACAAOAAwAAABiAA0ACAAPAAsAAABiAA4ACAAPAAwAAABjAA0ACAAQAAsAAABjAA4ACAAQAAwAAABkAA0ACAARAAsAAABkAA4ACAARAAwAAABlAA0ACAASAAsAAABlAA4ACAASAAwAAABmAA0ACAATAAsAAABmAA4ACAATAAwAAABnAA0ACAAUAAsAAABnAA4ACAAUAAwAAABoAA0ACAAVAAsAAABoAA4ACAAVAAwAAABpAA0ACAAWAAsAAABpAA4ACAAWAAwAAABqAA0ACAAAAAsAAABqAA4ACAAAAAwAAABrAA0ACAABAAsAAABrAA4ACAABAAwAAABsAA0ACAACAAsAAABsAA4ACAACAAwAAABtAA0ACAADAAsAAABtAA4ACAADAAwAAABuAA0ACAAEAAsAAABuAA4ACAAEAAwAAABvAA0ACAAFAAsAAABvAA4ACAAFAAwAAABwAA0ACAAGAAsAAABwAA4ACAAGAAwAAABxAA0ACAAHAAsAAABxAA4ACAAHAAwAAAByAA0ACAAIAAsAAAByAA4ACAAIAAwAAABzAA0ACAAJAAsAAABzAA4ACAAJAAwAAAB0AA0ACAAKAAsAAAB0AA4ACAAKAAwAAAB1AA0ACAALAAsAAAB1AA4ACAALAAwAAAB2AA0ACAAMAAsAAAB2AA4ACAAMAAwAAAB3AA0ACAANAAsAAAB3AA4ACAANAAwAAAB4AA0ACAAOAAsAAAB4AA4ACAAOAAwAAAB5AA0ACAAPAAsAAAB5AA4ACAAPAAwAAAB6AA0ACAAQAAsAAAB6AA4ACAAQAAwAAAB7AA0ACAARAAsAAAB7AA4ACAARAAwAAAB8AA0ACAASAAsAAAB8AA4ACAASAAwAAAB9AA0ACAATAAsAAAB9AA4ACAATAAwAAAB+AA0ACAAUAAsAAAB+AA4ACAAUAAwAAAB/AA0ACAAVAAsAAAB/AA4ACAAVAAwAAACAAA0ACAAAAAsAAACAAA4ACAAAAAwAAACBAA0ACAABAAsAAACBAA4ACAABAAwAAACCAA0ACAACAAsAAACCAA4ACAACAAwAAACDAA0ACAADAAsAAACDAA4ACAADAAwAAACEAA0ACAAEAAsAAACEAA4ACAAEAAwAAACFAA0ACAAFAAsAAACFAA4ACAAFAAwAAACGAA0ACAAGAAsAAACGAA4ACAAGAAwAAACHAA0ACAAHAAsAAACHAA4ACAAHAAwAAACIAA0ACAAIAAsAAACIAA4ACAAIAAwAAACJAA0ACAAJAAsAAACJAA4ACAAJAAwAAACKAA0ACAAKAAsAAACKAA4ACAAKAAwAAACLAA0ACAALAAsAAACLAA4ACAALAAwAAACMAA0ACAAMAAsAAACMAA4ACAAMAAwAAACNAA0ACAANAAsAAACNAA4ACAANAAwAAACOAA0ACAAOAAsAAACOAA4ACAAOAAwAAACPAA0ACAAPAAsAAACPAA4ACAAPAAwAAACQAA0ACAAQAAsAAACQAA4ACAAQAAwAAACRAA0ACAARAAsAAACRAA4ACAARAAwAAACSAA0ACAASAAsAAACSAA4ACAASAAwAAACTAA0ACAATAAsAAACTAA4ACAATAAwAAACUAA0ACAAUAAsAAACUAA4ACAAUAAwAAACVAA0ACAAVAAsAAACVAA4ACAAVAAwAAACWAA0ACAAWAAsAAACWAA4ACAAWAAwAAACXAA0ACAAAAAsAAACXAA4ACAAAAAwAAACYAA0ACAABAAsAAACYAA4ACAABAAwAAACZAA0ACAACAAsAAACZAA4ACAACAAwAAACaAA0ACAADAAsAAACaAA4ACAADAAwAAACbAA0ACAAEAAsAAACbAA4ACAAEAAwAAACcAA0ACAAFAAsAAACcAA4ACAAFAAwAAACdAA0ACAAGAAsAAACdAA4ACAAGAAwAAACeAA0ACAAHAAsAAACeAA4ACAAHAAwAAACfAA0ACAAIAAsAAACfAA4ACAAIAAwAAACgAA0ACAAJAAsAAACgAA4ACAAJAAwAAAChAA0ACAAKAAsAAAChAA4ACAAKAAwAAACiAA0ACAALAAsAAACiAA4ACAALAAwAAACjAA0ACAAMAAsAAACjAA4ACAAMAAwAAACkAA0ACAAAAAsAAACkAA4ACAAAAAwAAAClAA0ACAABAAsAAAClAA4ACAABAAwAAACmAA0ACAACAAsAAACmAA4ACAACAAwAAACnAA0ACAADAAsAAACnAA4ACAADAAwAAACoAA0ACAAEAAsAAACoAA4ACAAEAAwAAACpAA0ACAAFAAsAAACpAA4ACAAFAAwAAACqAA0ACAAGAAsAAACqAA4ACAAGAAwAAACrAA0ACAAHAAsAAACrAA4ACAAHAAwAAACsAA0ACAAIAAsAAACsAA4ACAAIAAwAAACtAA0ACAAJAAsAAACtAA4ACAAJAAwAAACuAA0ACAAKAAsAAACuAA4ACAAKAAwAAACvAA0ACAALAAsAAACvAA4ACAALAAwAAACwAA0ACAAMAAsAAACwAA4ACAAMAAwAAACxAA0ACAANAAsAAACxAA4ACAANAAwAAACyAA0ACAAOAAsAAACyAA4ACAAOAAwAAACzAA0ACAAPAAsAAACzAA4ACAAPAAwAAAC0AA0ACAAQAAsAAAC0AA4ACAAQAAwAAAC1AA0ACAARAAsAAAC1AA4ACAARAAwAAAC2AA0ACAASAAsAAAC2AA4ACAASAAwAAAC3AA0ACAATAAsAAAC3AA4ACAATAAwAAAC4AA0ACAAUAAsAAAC4AA4ACAAUAAwAAAC5AA0ACAAVAAsAAAC5AA4ACAAVAAwAAAC6AA0ACAAWAAsAAAC6AA4ACAAWAAwAAAA=")
+tile_set = ExtResource("9_q6lbl")
+
+[node name="decoration" type="TileMapLayer" parent="tilemaps" unique_id=1237317771]
+position = Vector2(3, 0)
+tile_map_data = PackedByteArray("AABRAA8ADAAGAAkAAABsAA8ADAAGAAkAAAA=")
+tile_set = ExtResource("11_0g8gv")
+
+[node name="secretaria" type="TileMapLayer" parent="tilemaps" unique_id=2091974583]
+position = Vector2(3, 0)
+scale = Vector2(0.455, 0.455)
+tile_map_data = PackedByteArray("AAADABsADgARABAAAAADABwADgARABEAAAADAB0ADgARABIAAAAEABoADgASAA8AAAAEABsADgASABAAAAAEABwADgASABEAAAAEAB0ADgASABIAAAAFABoADgATAA8AAAAFABsADgATABAAAAAFABwADgATABEAAAAFAB0ADgATABIAAAAGABkADgAUAA4AAAAGABoADgAUAA8AAAAGABsADgAUABAAAAAGABwADgAUABEAAAAGAB0ADgAUABIAAAAHABkADgAVAA4AAAAHABoADgAVAA8AAAAHABsADgAVABAAAAAHABwADgAVABEAAAAHAB0ADgAVABIAAAAIABkADgAWAA4AAAAIABoADgAWAA8AAAAIABsADgAWABAAAAAIABwADgAWABEAAAAIAB0ADgAWABIAAAAJABoADgAXAA8AAAAJABsADgAXABAAAAAJABwADgAXABEAAAAJAB0ADgAXABIAAAAKABoADgAYAA8AAAAKABsADgAYABAAAAAKABwADgAYABEAAAAKAB0ADgAYABIAAAALABoADgAZAA8AAAALABsADgAZABAAAAALABwADgAZABEAAAALAB0ADgAZABIAAAA=")
+tile_set = ExtResource("11_0g8gv")
+
+[node name="levelEnd" parent="." unique_id=556013553 instance=ExtResource("14_gpkfq")]
+position = Vector2(2978, 196)
+
+[node name="CollisionShape2D" parent="levelEnd" index="0"]
+position = Vector2(0, -80.5)
+shape = SubResource("RectangleShape2D_lm6ll")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1220722553]
+visible = false
+
+[node name="control" type="Control" parent="HUD" unique_id=439488738]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_etrrm")
+default_minutes = 4
+default_seconds = 59
+
+[node name="clock_timer" type="Timer" parent="HUD/control" unique_id=244021286]
+autostart = true
+
+[node name="container" type="MarginContainer" parent="HUD/control" unique_id=789757115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="coins_container" type="HBoxContainer" parent="HUD/control/container" unique_id=1265518589]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="coin_icon" type="TextureRect" parent="HUD/control/container/coins_container" unique_id=1612153792]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = SubResource("AnimatedTexture_2gfag")
+
+[node name="coins_counter" type="Label" parent="HUD/control/container/coins_container" unique_id=1128710643]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_b6lpp")
+theme_override_font_sizes/font_size = 8
+text = "0000"
+vertical_alignment = 1
+
+[node name="timer_container" type="HBoxContainer" parent="HUD/control/container" unique_id=1668053453]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="timer_label" type="Label" parent="HUD/control/container/timer_container" unique_id=281337028]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_b6lpp")
+theme_override_font_sizes/font_size = 8
+text = "TIMER:"
+vertical_alignment = 1
+
+[node name="timer_counter" type="Label" parent="HUD/control/container/timer_container" unique_id=1759125362]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_b6lpp")
+theme_override_font_sizes/font_size = 8
+text = "00:00"
+vertical_alignment = 1
+
+[node name="score_container" type="HBoxContainer" parent="HUD/control/container" unique_id=1325369188]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="score_label" type="Label" parent="HUD/control/container/score_container" unique_id=332431470]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_b6lpp")
+theme_override_font_sizes/font_size = 8
+text = "SCORE:"
+vertical_alignment = 1
+
+[node name="score_coutner" type="Label" parent="HUD/control/container/score_container" unique_id=564550012]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_b6lpp")
+theme_override_font_sizes/font_size = 8
+text = "000000"
+vertical_alignment = 1
+
+[node name="life_container" type="HBoxContainer" parent="HUD/control/container" unique_id=21967663]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 2
+
+[node name="life_icon" type="TextureRect" parent="HUD/control/container/life_container" unique_id=773087099]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("21_y6qv5")
+stretch_mode = 5
+flip_h = true
+
+[node name="life_seperator" type="Label" parent="HUD/control/container/life_container" unique_id=566112083]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_b6lpp")
+theme_override_font_sizes/font_size = 8
+text = "x"
+vertical_alignment = 1
+
+[node name="life_counter" type="Label" parent="HUD/control/container/life_container" unique_id=995852360]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_b6lpp")
+theme_override_font_sizes/font_size = 8
+text = "03"
+vertical_alignment = 1
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=277835117]
+
+[node name="6" type="ParallaxLayer" parent="ParallaxBackground" unique_id=2051368771]
+motion_mirroring = Vector2(400, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/6" unique_id=1970558519]
+scale = Vector2(1.0576923, 1.0576923)
+texture = ExtResource("14_s6t67")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 208)
+
+[node name="5" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1766876298]
+motion_mirroring = Vector2(400, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/5" unique_id=794251962]
+position = Vector2(-83, -149)
+scale = Vector2(1.0576923, 1.0576923)
+texture = ExtResource("14_5ykoc")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 208)
+
+[node name="4" type="ParallaxLayer" parent="ParallaxBackground" unique_id=2081099399]
+motion_mirroring = Vector2(400, 0)
+
+[node name="Quadro" type="Sprite2D" parent="ParallaxBackground/4" unique_id=1221590250]
+position = Vector2(308, 112)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("15_5g8wi")
+
+[connection signal="timeout" from="HUD/control/clock_timer" to="HUD/control" method="_on_clock_timer_timeout"]
+
+[editable path="levelEnd"]

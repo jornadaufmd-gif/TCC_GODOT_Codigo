@@ -1,0 +1,43 @@
+[gd_resource type="Theme" format=3 uid="uid://vjlwfjdwq5bv"]
+
+[ext_resource type="FontFile" uid="uid://di83nmna3cken" path="res://sprites/Font/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/fonts/connection/Connection.otf" id="1_ileym"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o0rbc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w1y3c"]
+bg_color = Color(0, 0.78431374, 0.21960784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.47058824, 0.11764706, 1)
+expand_margin_top = 6.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_88gnj"]
+bg_color = Color(0, 0.78431374, 0.21960784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.47058824, 0.11764706, 1)
+expand_margin_top = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o0rbc"]
+bg_color = Color(0.1882353, 0.45490196, 0.21568628, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+expand_margin_top = 5.0
+expand_margin_bottom = 2.0
+
+[resource]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/fonts/font = ExtResource("1_ileym")
+Button/styles/focus = SubResource("StyleBoxEmpty_o0rbc")
+Button/styles/hover = SubResource("StyleBoxFlat_w1y3c")
+Button/styles/normal = SubResource("StyleBoxFlat_88gnj")
+Button/styles/pressed = SubResource("StyleBoxFlat_o0rbc")

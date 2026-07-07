@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://b6wuqa0ka58wi"]
+
+[ext_resource type="FontFile" uid="uid://di83nmna3cken" path="res://sprites/Font/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/fonts/connection/Connection.otf" id="1_inj1j"]
+[ext_resource type="Script" uid="uid://dj73d3n74c6n" path="res://menu/pause_menu.gd" id="1_vy7sn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vy7sn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lgp46"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5ijvr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yvytn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cdtl2"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_vy7sn"]
+action = &"ui_cancel"
+
+[sub_resource type="Shortcut" id="Shortcut_lgp46"]
+events = [SubResource("InputEventAction_vy7sn")]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gulp2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oavyi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j3ibt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n4x21"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_85exe"]
+
+[node name="pause_menu" type="CanvasLayer" unique_id=656792310]
+process_mode = 3
+script = ExtResource("1_vy7sn")
+
+[node name="bg_overlay" type="ColorRect" parent="." unique_id=1849843996]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.29411766)
+
+[node name="menu_holder" type="VBoxContainer" parent="." unique_id=1630935693]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -24.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="resume_btn" type="Button" parent="menu_holder" unique_id=1212106494]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 1, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.96862745, 0.5294118, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.5294118, 0, 1)
+theme_override_fonts/font = ExtResource("1_inj1j")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vy7sn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_lgp46")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_5ijvr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_yvytn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cdtl2")
+shortcut = SubResource("Shortcut_lgp46")
+text = "RESUME"
+
+[node name="save" type="Button" parent="menu_holder" unique_id=1870163627]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 1, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.96862745, 0.5294118, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.5294118, 0, 1)
+theme_override_fonts/font = ExtResource("1_inj1j")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vy7sn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_lgp46")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_5ijvr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_yvytn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cdtl2")
+shortcut = SubResource("Shortcut_lgp46")
+text = "SAVE GAME"
+
+[node name="quit_btn" type="Button" parent="menu_holder" unique_id=1647036858]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 1, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.96862745, 0.5294118, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.5294118, 0, 1)
+theme_override_fonts/font = ExtResource("1_inj1j")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gulp2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_oavyi")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_j3ibt")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_n4x21")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_85exe")
+text = "QUIT GAME"
+
+[connection signal="pressed" from="menu_holder/resume_btn" to="." method="_on_resume_btn_pressed"]
+[connection signal="pressed" from="menu_holder/save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="menu_holder/quit_btn" to="." method="_on_quit_btn_pressed"]

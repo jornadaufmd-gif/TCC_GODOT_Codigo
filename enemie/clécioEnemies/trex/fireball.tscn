@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://sw1gkku8hp7y"]
+
+[ext_resource type="Script" uid="uid://dqvsa7ak86lco" path="res://enemie/clécioEnemies/trex/fireball.gd" id="1_afc6v"]
+[ext_resource type="Texture2D" uid="uid://b5kg7cp0d32hi" path="res://Sprite Pack 8/4 - Percy/Fireball_Projectile (16 x 16).png" id="1_rlhou"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8ppj"]
+atlas = ExtResource("1_rlhou")
+region = Rect2(0, 0, 16, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40wj7"]
+atlas = ExtResource("1_rlhou")
+region = Rect2(16, 0, 16, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qq8a6"]
+atlas = ExtResource("1_rlhou")
+region = Rect2(32, 0, 16, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3avl6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8ppj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40wj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qq8a6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jvbw7"]
+radius = 4.0
+height = 18.0
+
+[node name="fireball" type="CharacterBody2D" unique_id=725771782 groups=["projetil"]]
+collision_layer = 32768
+collision_mask = 0
+script = ExtResource("1_afc6v")
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=1076674324]
+sprite_frames = SubResource("SpriteFrames_3avl6")
+autoplay = "default"
+frame_progress = 0.6954474
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1260709910]
+position = Vector2(0, -1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_jvbw7")
+
+[node name="Timer" type="Timer" parent="." unique_id=471099877]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

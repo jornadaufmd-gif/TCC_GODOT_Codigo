@@ -1,0 +1,496 @@
+[gd_scene format=3 uid="uid://bu28uluvbodbc"]
+
+[ext_resource type="Script" uid="uid://dfcrcgomioxej" path="res://menu/game_over.gd" id="1_5pvv4"]
+[ext_resource type="Texture2D" uid="uid://dtkxde65y8gwf" path="res://sprites/Seasonal Tilesets/7-pedro-tileset/fundo1.png" id="1_w1fo0"]
+[ext_resource type="Theme" uid="uid://jw6khl1ugffq" path="res://themes/samuelButton.tres" id="2_mjisx"]
+[ext_resource type="Texture2D" uid="uid://crtgo8rlt60tk" path="res://sprites/Seasonal Tilesets/7-pedro-tileset/Escola terrain.png" id="2_vgxsp"]
+[ext_resource type="Texture2D" uid="uid://b6shjxnjbhmdu" path="res://sprites/Seasonal Tilesets/7-pedro-tileset/Chão.png" id="3_31si4"]
+[ext_resource type="FontFile" uid="uid://di83nmna3cken" path="res://sprites/Font/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/fonts/connection/Connection.otf" id="4_5pvv4"]
+[ext_resource type="Texture2D" uid="uid://dftyh5oxg6ma0" path="res://sprites/Ui/Dialog_Box(16 x 16).png" id="4_31si4"]
+[ext_resource type="Texture2D" uid="uid://tfm402dp6m3" path="res://sprites/Ufmd - personagens/LogoJornada2.png" id="4_vgxsp"]
+[ext_resource type="Texture2D" uid="uid://cn7qu5sphyvs5" path="res://sprites/Ufmd - personagens/npc/inspetora_solo.png" id="5_5pvv4"]
+
+[sub_resource type="Gradient" id="Gradient_o0rbc"]
+offsets = PackedFloat32Array(0, 0.9949495)
+colors = PackedColorArray(3.6098064e-07, 0.49059278, 0.13527375, 1, 0.14509805, 0.3372549, 0.18039216, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shekq"]
+gradient = SubResource("Gradient_o0rbc")
+fill = 1
+fill_from = Vector2(0.491453, 0.525641)
+repeat = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_88gnj"]
+texture = SubResource("GradientTexture2D_shekq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iboer"]
+texture = ExtResource("4_31si4")
+expand_margin_left = 8.0
+expand_margin_top = 4.0
+expand_margin_right = 8.0
+expand_margin_bottom = 4.0
+region_rect = Rect2(0.5538063, 0.27682328, 15.014833, 15.133371)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vgxsp"]
+texture = ExtResource("4_31si4")
+expand_margin_left = 8.0
+expand_margin_top = 4.0
+expand_margin_right = 8.0
+expand_margin_bottom = 4.0
+region_rect = Rect2(0.554, 0.277, 15.015, 15.133)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ixk3c"]
+content_margin_left = 0.0
+texture = ExtResource("4_31si4")
+expand_margin_left = 8.0
+expand_margin_top = 6.0
+expand_margin_right = 8.0
+expand_margin_bottom = 4.0
+region_rect = Rect2(0.554, 0.277, 15.015, 15.133)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o0rbc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aex6l"]
+texture = ExtResource("4_31si4")
+expand_margin_left = 8.0
+expand_margin_top = 4.0
+expand_margin_right = 8.0
+expand_margin_bottom = 4.0
+region_rect = Rect2(0.66103363, 0.277, 14.700783, 15.133)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_31si4"]
+texture = ExtResource("4_31si4")
+expand_margin_left = 8.0
+expand_margin_top = 4.0
+expand_margin_right = 8.0
+expand_margin_bottom = 4.0
+region_rect = Rect2(0.661, 0.277, 14.701, 15.133)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5pvv4"]
+texture = ExtResource("4_31si4")
+expand_margin_left = 8.0
+expand_margin_top = 6.0
+expand_margin_right = 8.0
+expand_margin_bottom = 4.0
+region_rect = Rect2(0.661, 0.277, 14.701, 15.133)
+
+[sub_resource type="Animation" id="Animation_o0rbc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bg:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(32, -14)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("gameLogo:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(35, 16)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Personagem:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(198, 66)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Personagem:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("inspetora:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(108, 146)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("inspetora:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Label:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("bubble:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_88gnj"]
+resource_name = "reveal"
+length = 1.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bg:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.333346, 0.73333335),
+"transitions": PackedFloat32Array(0.37892938, 1),
+"update": 0,
+"values": [Vector2(-200, -14), Vector2(32, -14)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("gameLogo:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.33333334, 0.73333335),
+"transitions": PackedFloat32Array(0.3789293, 1),
+"update": 0,
+"values": [Vector2(-154.305, 16), Vector2(35, 16)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Personagem:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.33333334, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-60.36, 66), Vector2(198, 66)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Personagem:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.73333335, 1.0333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("inspetora:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.3, 1.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(108, 146), Vector2(353, 146)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("inspetora:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.74, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Label:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.75, 1.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("bubble:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.76, 1.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w1y3c"]
+_data = {
+&"RESET": SubResource("Animation_o0rbc"),
+&"reveal": SubResource("Animation_88gnj")
+}
+
+[node name="GameOver" type="Control" unique_id=38867784]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.4100037
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5pvv4")
+
+[node name="bg" type="TextureRect" parent="." unique_id=488966640]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 208.0
+texture = ExtResource("1_w1fo0")
+expand_mode = 2
+
+[node name="escola" type="TextureRect" parent="." unique_id=1961939408]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 25.0
+offset_right = 400.0
+offset_bottom = 441.0
+texture = ExtResource("2_vgxsp")
+
+[node name="bubble" type="Sprite2D" parent="." unique_id=514544907]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(247.5, 88)
+scale = Vector2(9.533334, 3.1656556)
+texture = ExtResource("4_31si4")
+region_enabled = true
+region_rect = Rect2(0.7190552, 0, 14.492754, 15.523655)
+
+[node name="Chao" type="TextureRect" parent="." unique_id=2100997621]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 17.0
+offset_right = 401.0
+offset_bottom = 225.0
+texture = ExtResource("3_31si4")
+
+[node name="Panel" type="Panel" parent="." unique_id=123639726]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_88gnj")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=305851592]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -14.0
+offset_right = 32.00003
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.695, 0.695)
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 197
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2143452002]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="start_button" type="Button" parent="MarginContainer/HBoxContainer" unique_id=879697089]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+theme_override_colors/font_hover_color = Color(0.0056611365, 0.005661154, 0.005661178, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("4_5pvv4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_iboer")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vgxsp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ixk3c")
+text = "RESTART"
+icon_alignment = 1
+expand_icon = true
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer" unique_id=2106717113]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_o0rbc")
+
+[node name="HSeparator4" type="HSeparator" parent="MarginContainer/HBoxContainer" unique_id=475063664]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_o0rbc")
+
+[node name="HSeparator5" type="HSeparator" parent="MarginContainer/HBoxContainer" unique_id=873344662]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_o0rbc")
+
+[node name="credits_button" type="Button" parent="MarginContainer/HBoxContainer" unique_id=92417431]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_5pvv4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_aex6l")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_31si4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5pvv4")
+text = "QUIT GAME"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer" unique_id=1599589836]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxEmpty_o0rbc")
+
+[node name="Continuar" type="Button" parent="MarginContainer/HBoxContainer" unique_id=985338514]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("2_mjisx")
+text = "CONTINUAR"
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/HBoxContainer" unique_id=1380292287]
+visible = false
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_o0rbc")
+
+[node name="quit_button" type="Button" parent="MarginContainer/HBoxContainer" unique_id=106261901]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("2_mjisx")
+text = "QUIT GAME
+"
+
+[node name="Personagem" type="TextureRect" parent="." unique_id=1626998150]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 198.0
+offset_top = 66.0
+offset_right = 295.59006
+offset_bottom = 358.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_5pvv4")
+
+[node name="gameLogo" type="TextureRect" parent="." unique_id=831885427]
+visible = false
+layout_mode = 0
+offset_left = 35.0
+offset_top = 16.0
+offset_right = 1901.0996
+offset_bottom = 1516.0
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("4_vgxsp")
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=915998134]
+libraries/ = SubResource("AnimationLibrary_w1y3c")
+autoplay = &"reveal"
+
+[node name="Label" type="Label" parent="." unique_id=1046080741]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 184.0
+offset_top = 75.0
+offset_right = 314.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(0.008202022, 0.008202025, 0.008202025, 1)
+theme_override_fonts/font = ExtResource("4_5pvv4")
+theme_override_font_sizes/font_size = 8
+text = "Voce chegou atrasado.
+Vamos ligar para os seus pais!!"
+
+[node name="inspetora" type="Sprite2D" parent="." unique_id=114557839]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(108, 146)
+scale = Vector2(0.431, 0.431)
+texture = ExtResource("5_5pvv4")
+flip_h = true
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/start_button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/credits_button" to="." method="_on_credits_button_pressed"]
